@@ -12,23 +12,26 @@ npm install
 
 ## Run
 
-| Command                 | What it does                   |
-| ----------------------- | ------------------------------ |
-| `npm test`              | All tests                      |
-| `npm run test:smoke`    | Booking lifecycle only         |
-| `npm run test:negative` | Edge cases only                |
-| `npm run report`        | Open the last HTML report      |
-| `npm run lint`          | ESLint, including spec rules   |
-| `npm run typecheck`     | TypeScript check               |
+| Command                 | What it does                 |
+| ----------------------- | ---------------------------- |
+| `npm test`              | All tests                    |
+| `npm run test:smoke`    | Happy-path tests only        |
+| `npm run test:negative` | Edge cases only              |
+| `npm run report`        | Open the last HTML report    |
+| `npm run lint`          | ESLint, including spec rules |
+| `npm run typecheck`     | TypeScript check             |
+| `npm run format`        | Prettier: format all files   |
+| `npm run format:check`  | Prettier: check formatting   |
 
 ## Coverage
 
-| Spec                                    | Scenario                                                                     |
-| --------------------------------------- | ---------------------------------------------------------------------------- |
-| `tests/booking/booking-lifecycle.spec.ts` | Authorize → create → modify → check changes → delete → check it is gone (404) |
-| `tests/booking/booking-negative.spec.ts`  | Update without a token gives 403 and leaves the booking unchanged            |
-| `tests/booking/booking-negative.spec.ts`  | Create without required fields is rejected                                   |
-| `tests/auth/auth.spec.ts`                 | Invalid credentials return no token                                          |
+| Spec                                           | Scenario                                                                      |
+| ---------------------------------------------- | ----------------------------------------------------------------------------- |
+| `tests/booking/booking-lifecycle.spec.ts`      | Authorize → create → modify → check changes → delete → check it is gone (404) |
+| `tests/booking/booking-partial-update.spec.ts` | Partial update (PATCH) changes only the given fields, and the change is saved |
+| `tests/booking/booking-negative.spec.ts`       | Update without a token gives 403 and leaves the booking unchanged             |
+| `tests/booking/booking-negative.spec.ts`       | Create without required fields is rejected                                    |
+| `tests/auth/auth.spec.ts`                      | Invalid credentials return no token                                           |
 
 ### Known API quirks the tests account for
 
@@ -59,4 +62,4 @@ The defaults in `config/env.ts` are the public demo values. To override them, co
 - Group test logic with `test.step()`.
 - Spec files must not contain loops, timeouts, `console.log()` or `page.pause()`. `npm run lint` enforces this.
 
-The GitHub Actions workflow in `.github/workflows/api-tests.yml` runs lint, typecheck and the tests on every push and pull request.
+The GitHub Actions workflow in `.github/workflows/api-tests.yml` runs lint, the formatting check, typecheck and the tests on every push and pull request.

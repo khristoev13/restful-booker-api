@@ -11,10 +11,12 @@ A Playwright Test + TypeScript API test suite (no browsers, no app code) for the
 ```bash
 npm install
 npm test                    # all tests
-npm run test:smoke          # --grep @smoke (booking lifecycle)
+npm run test:smoke          # --grep @smoke (happy paths: lifecycle, partial update)
 npm run test:negative       # --grep @negative (edge cases)
 npm run lint                # ESLint (type-aware), plus spec-only rules
 npm run typecheck           # tsc --noEmit
+npm run format              # Prettier --write (single quotes, 120 cols; see .prettierrc.json)
+npm run format:check        # Prettier --check, also run in CI
 npm run report              # open last HTML report
 
 # Single file / single test
@@ -23,7 +25,7 @@ npx playwright test -g "cannot modify a booking without a token"
 npx playwright test tests/auth/auth.spec.ts:6     # by line
 ```
 
-CI (`.github/workflows/api-tests.yml`) runs `lint` → `typecheck` → `test` on push to `main` and on PRs. With `CI` set, Playwright uses 1 worker, 2 retries, and `forbidOnly` (a committed `test.only` fails the run).
+CI (`.github/workflows/api-tests.yml`) runs `lint` → `format:check` → `typecheck` → `test` on push to `main` and on PRs. With `CI` set, Playwright uses 1 worker, 2 retries, and `forbidOnly` (a committed `test.only` fails the run).
 
 ## Architecture
 
